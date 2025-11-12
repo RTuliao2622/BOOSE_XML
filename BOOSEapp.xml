@@ -1,0 +1,349 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BOOSEapp</name>
+    </assembly>
+    <members>
+        <member name="T:BOOSEApp.AppCanvas">
+            <summary>
+            Canvas implementation for BOOSE drawing commands.
+            </summary>
+        </member>
+        <member name="P:BOOSEApp.AppCanvas.Xpos">
+            <summary>
+            Gets or sets the current X position of the pen.
+            </summary>
+        </member>
+        <member name="P:BOOSEApp.AppCanvas.Ypos">
+            <summary>
+            Gets or sets the current Y position of the pen.
+            </summary>
+        </member>
+        <member name="P:BOOSEApp.AppCanvas.Log">
+            <summary>
+            Log of actions performed on the canvas.
+            </summary>
+        </member>
+        <member name="P:BOOSEApp.AppCanvas.PenColour">
+            <summary>
+            Gets or sets the current pen colour.
+            </summary>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BOOSEApp.AppCanvas"/> class with the specified dimensions.
+            </summary>
+            <param name="width">The width of the canvas in pixels.</param>
+            <param name="height">The height of the canvas in pixels.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Circle(System.Int32,System.Boolean)">
+            <summary>
+            Draws a circle at the current pen position.
+            </summary>
+            <param name="radius">The radius of the circle.</param>
+            <param name="filled">Whether the circle should be filled.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Clear">
+            <summary>
+            Clears the canvas to white.
+            </summary>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.DrawTo(System.Int32,System.Int32)">
+            <summary>
+            Draws a line from the current pen position to the specified coordinates.
+            </summary>
+            <param name="x">The X coordinate to draw to.</param>
+            <param name="y">The Y coordinate to draw to.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.getBitmap">
+            <summary>
+            Gets the current bitmap.
+            </summary>
+            <returns>The bitmap containing all drawn content.</returns>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.MoveTo(System.Int32,System.Int32)">
+            <summary>
+            Moves the pen to a new position without drawing.
+            </summary>
+            <param name="x">The new X position.</param>
+            <param name="y">The new Y position.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Rect(System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            Draws a rectangle at the current pen position.
+            </summary>
+            <param name="width">The width of the rectangle.</param>
+            <param name="height">The height of the rectangle.</param>
+            <param name="filled">Whether the rectangle should be filled.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Reset">
+            <summary>
+            Resets the pen position and the pen colour.
+            </summary>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Set(System.Int32,System.Int32)">
+            <summary>
+            Resizes the canvas.
+            </summary>
+            <param name="width">The new width of the canvas.</param>
+            <param name="height">The new height of the canvas.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.SetColour(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Sets the pen colour using RGB values.
+            </summary>
+            <param name="red">Red component (0–255).</param>
+            <param name="green">Green component (0–255).</param>
+            <param name="blue">Blue component (0–255).</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.Tri(System.Int32,System.Int32)">
+            <summary>
+            Draws a triangle at the current pen position.
+            </summary>
+            <param name="width">The width of the triangle base.</param>
+            <param name="height">The height of the triangle.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.WriteText(System.String)">
+            <summary>
+            Writes text at the current pen position using the current pen colour.
+            </summary>
+            <param name="text">The text to write.</param>
+        </member>
+        <member name="M:BOOSEApp.AppCanvas.IsValidRGB(System.Int32)">
+            <summary>
+            Validates RGB is within the 0–255 range.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.AppCircle">
+            <summary>
+            Custom implementation of the BOOSE 'circle' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCircle.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCircle.Execute">
+            <summary>
+            Executes the circle drawing command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCircle.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for the circle command.
+            </summary>
+            <param name="parameterList">Array of parameters passed to the command.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown if the parameter count is incorrect or the radius is not a positive integer.
+            </exception>
+        </member>
+        <member name="T:BOOSEapp.AppCommandFactory">
+            <summary>
+            Factory class for creating BOOSE drawing commands.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppCommandFactory.MakeCommand(System.String)">
+            <summary>
+            Creates a command instance based on the specified command type.
+            </summary>
+            <param name="commandType">The name of the command to create.</param>
+            <returns>An instance of a command that implements.</returns>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown if the command type is not recognised by this factory or the base boose factory.
+            </exception>
+        </member>
+        <member name="T:BOOSEapp.AppDrawTo">
+            <summary>
+            Custom implementation of the BOOSE 'drawto' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppDrawTo.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppDrawTo.Execute">
+            <summary>
+            Executes the drawto drawing command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppDrawTo.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for drawto command.
+            </summary>
+            <param name="parameterList"></param>
+        </member>
+        <member name="T:BOOSEapp.AppMoveTo">
+            <summary>
+            Custom implementation of the BOOSE 'moveto' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppMoveTo.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppMoveTo.Execute">
+            <summary>
+            Executes the moveto drawing command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppMoveTo.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for the moveto command.
+            </summary>
+            <param name="parameterList">Array of parameters passed to the command.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown if the parameter count is incorrect or the values are not integers.
+            </exception>
+        </member>
+        <member name="T:BOOSEapp.AppRect">
+            <summary>
+            Custom implementation of the BOOSE 'rect' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppRect.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppRect.Execute">
+            <summary>
+            Executes the rect drawing command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppRect.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for rect command.
+            </summary>
+            <param name="parameterList"></param>
+        </member>
+        <member name="T:BOOSEapp.AppSetColour">
+            <summary>
+            Custom implementation of the BOOSE 'setcolour' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppSetColour.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppSetColour.Execute">
+            <summary>
+            Executes the setcolour command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppSetColour.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for the setcolour command.
+            </summary>
+            <param name="parameterList"></param>
+            <exception cref="T:BOOSE.CommandException"></exception>
+        </member>
+        <member name="T:BOOSEapp.AppTri">
+            <summary>
+            Custom implementation of the BOOSE 'tri' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppTri.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppTri.Execute">
+            <summary>
+            Executes the circle drawing command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppTri.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for the tri command.
+            </summary>
+            <param name="parameterList">Array of parameters passed to the command.</param>
+        </member>
+        <member name="T:BOOSEapp.AppWrite">
+            <summary>
+            Custom implementation of the BOOSE 'write' command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppWrite.#ctor">
+            <summary>
+            Default constructor for instantiation.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppWrite.Execute">
+            <summary>
+            Executes the write command.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.AppWrite.CheckParameters(System.String[])">
+            <summary>
+            Validates the parameters for the write command.
+            </summary>
+            <param name="parameterList"></param>
+        </member>
+        <member name="T:BOOSEapp.Form1">
+            <summary>
+            Main Windows Form for the BOOSE drawing application.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Form1.#ctor">
+            <summary>
+            Initializes the form and BOOSE components.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Form1.canvasBox_Paint(System.Object,System.Windows.Forms.PaintEventArgs)">
+            <summary>
+            Paints the current canvas image onto the canvasBox control.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Form1.runButton_Click(System.Object,System.EventArgs)">
+            <summary>
+            Handles the run button click event.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Form1.clearButton_Click(System.Object,System.EventArgs)">
+            <summary>
+            Handles the Clear button click event.
+            </summary>
+        </member>
+        <member name="F:BOOSEapp.Form1.components">
+            <summary>
+             Required designer variable.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Form1.Dispose(System.Boolean)">
+            <summary>
+             Clean up any resources being used.
+            </summary>
+            <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        </member>
+        <member name="M:BOOSEapp.Form1.InitializeComponent">
+            <summary>
+             Required method for Designer support - do not modify
+             the contents of this method with the code editor.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.Program.Main">
+            <summary>
+             The main entry point for the application.
+            </summary>
+        </member>
+        <member name="T:BOOSEapp.ApplicationConfiguration">
+            <summary>
+             Bootstrap the application configuration.
+            </summary>
+        </member>
+        <member name="M:BOOSEapp.ApplicationConfiguration.Initialize">
+            <summary>
+             Bootstrap the application as follows:
+             <code>
+             global::System.Windows.Forms.Application.EnableVisualStyles();
+             global::System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
+             global::System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.SystemAware);
+            </code>
+            </summary>
+        </member>
+    </members>
+</doc>
